@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Smart Spidslast- &amp; Tarifvagt – Home Assistant integration">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1324"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="accentAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+
+  <!-- Subtle horizontal guides -->
+  <g stroke="#334155" stroke-opacity="0.3" stroke-width="1">
+    <line x1="60" y1="70" x2="1140" y2="70"/>
+    <line x1="60" y1="290" x2="1140" y2="290"/>
+  </g>
+
+  <!-- Title & subtitle -->
+  <text x="64" y="118" fill="#f8fafc" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="42" font-weight="700">
+    Smart Spidslast- &amp; Tarifvagt
+  </text>
+  <text x="64" y="156" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19">
+    Home Assistant HACS-integration til hovedsikringsvagt, kogespids-beskyttelse &amp; billigste vindue
+  </text>
+
+  <!-- Status pill -->
+  <rect x="64" y="184" width="540" height="44" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="84" y="212" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">
+    Effektgrænse + Hysterese  |  Tarif 17:00–21:00  |  Billigste 1–4t
+  </text>
+
+  <!-- Feature badges -->
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="600">
+    <rect x="64" y="246" width="166" height="32" rx="16" fill="#ef4444" fill-opacity="0.18" stroke="#f87171" stroke-opacity="0.5"/>
+    <text x="147" y="267" text-anchor="middle" fill="#fca5a5">Hovedsikringsvagt</text>
+
+    <rect x="242" y="246" width="154" height="32" rx="16" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="319" y="267" text-anchor="middle" fill="#fcd34d">Kogespids-tarif</text>
+
+    <rect x="408" y="246" width="168" height="32" rx="16" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="492" y="267" text-anchor="middle" fill="#6ee7b7">Billigste vindue</text>
+  </g>
+
+  <!-- Right-side load & price curve card -->
+  <rect x="670" y="64" width="466" height="232" rx="18" fill="#0b1220" fill-opacity="0.82" stroke="#334155"/>
+  <text x="698" y="98" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="600">
+    24t effekt- &amp; prisprofil
+  </text>
+
+  <!-- Threshold dashed line -->
+  <line x1="698" y1="142" x2="1108" y2="142" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6 5" stroke-opacity="0.85"/>
+  <text x="1108" y="134" text-anchor="end" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+    Grænse 10 kW
+  </text>
+
+  <!-- Cheapest window highlight -->
+  <rect x="738" y="148" width="92" height="114" rx="8" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="784" y="278" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+    Billigste 2t
+  </text>
+
+  <!-- Peak window highlight -->
+  <rect x="974" y="148" width="94" height="114" rx="8" fill="#f59e0b" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.55"/>
+  <text x="1021" y="278" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+    17–21 spids
+  </text>
+
+  <!-- Curve -->
+  <path d="M 698 232 C 728 242, 756 248, 784 244 C 824 238, 860 198, 904 192 C 948 186, 978 124, 1020 132 C 1054 138, 1080 196, 1108 214"
+        fill="none" stroke="url(#accentCyan)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Peak warning dot -->
+  <circle cx="1016" cy="131" r="6" fill="url(#accentAmber)"/>
+</svg>

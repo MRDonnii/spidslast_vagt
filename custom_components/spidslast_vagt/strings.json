@@ -1,0 +1,105 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Spidslast- & Tarifvagt",
+        "description": "Konfigurér effekt- og elpris-sensorer, hovedsikringsgrænse, spidsvindue og fleksible belastninger (i prioriteret rækkefølge: første pauses først).",
+        "data": {
+          "power_sensor": "Samlet hus-effekt sensor (W eller kW)",
+          "price_sensor": "Elpris-sensor (valgfri, fx Strømligning / Nord Pool / EDS)",
+          "power_limit_w": "Effektgrænse (W)",
+          "hysteresis_w": "Sikkerheds-hysterese (W)",
+          "shed_delay_s": "Forsinkelse før neddrosling (sekunder)",
+          "restore_delay_s": "Forsinkelse før genetablering (sekunder)",
+          "peak_start": "Spidsvindue start (TT:MM)",
+          "peak_end": "Spidsvindue slut (TT:MM)",
+          "price_limit": "Højpris-grænse (kr/kWh, 0 = fra)",
+          "pause_on_peak": "Pause fleksible belastninger under spidstarif",
+          "flexible_loads": "Fleksible belastninger (prioriteret rækkefølge)"
+        }
+      }
+    },
+    "error": {
+      "hysteresis_too_high": "Hysterese skal være lavere end effektgrænsen.",
+      "invalid_time": "Ugyldigt klokkeslæt — brug formatet TT:MM (fx 17:00)."
+    },
+    "abort": {
+      "already_configured": "Smart Spidslast- & Tarifvagt er allerede konfigureret.",
+      "single_instance_allowed": "Der kan kun være én instans af Smart Spidslast- & Tarifvagt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indstillinger for Smart Spidslast- & Tarifvagt",
+        "description": "Tilpas grænser, spidsvindue, hysterese og fleksible belastninger.",
+        "data": {
+          "power_sensor": "Samlet hus-effekt sensor (W eller kW)",
+          "price_sensor": "Elpris-sensor (valgfri)",
+          "power_limit_w": "Effektgrænse (W)",
+          "hysteresis_w": "Sikkerheds-hysterese (W)",
+          "shed_delay_s": "Forsinkelse før neddrosling (sekunder)",
+          "restore_delay_s": "Forsinkelse før genetablering (sekunder)",
+          "peak_start": "Spidsvindue start (TT:MM)",
+          "peak_end": "Spidsvindue slut (TT:MM)",
+          "price_limit": "Højpris-grænse (kr/kWh, 0 = fra)",
+          "pause_on_peak": "Pause fleksible belastninger under spidstarif",
+          "flexible_loads": "Fleksible belastninger (prioriteret rækkefølge)"
+        }
+      }
+    },
+    "error": {
+      "hysteresis_too_high": "Hysterese skal være lavere end effektgrænsen.",
+      "invalid_time": "Ugyldigt klokkeslæt — brug formatet TT:MM (fx 17:00)."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "spidslast_aktiv": {
+        "name": "Spidslast aktiv"
+      },
+      "kogespids_aktiv": {
+        "name": "Kogespids aktiv"
+      },
+      "belastning_pauset": {
+        "name": "Belastning pauset"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "peak_tariff": "Spidstarif",
+          "overload_shedding": "Spidslast-neddrosling",
+          "manual_override": "Manuel tilsidesættelse"
+        }
+      },
+      "effekt_udnyttelse": {
+        "name": "Effektudnyttelse"
+      },
+      "billigste_vindue_2t": {
+        "name": "Billigste vindue (2t)"
+      },
+      "planlagte_jobs": {
+        "name": "Planlagte jobs"
+      }
+    },
+    "switch": {
+      "auto_styring": {
+        "name": "Auto-styring"
+      },
+      "midlertidig_tilsidesaettelse": {
+        "name": "Midlertidig tilsidesættelse"
+      }
+    },
+    "number": {
+      "effektgraense": {
+        "name": "Effektgrænse"
+      },
+      "prisgraense": {
+        "name": "Prisgrænse"
+      }
+    }
+  }
+}

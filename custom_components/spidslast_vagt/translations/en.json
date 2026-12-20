@@ -1,0 +1,105 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Peak-Load & Tariff Guard",
+        "description": "Configure power and electricity price sensors, main-fuse limit, peak window, and flexible loads (priority order: first paused first).",
+        "data": {
+          "power_sensor": "Total house power sensor (W or kW)",
+          "price_sensor": "Electricity price sensor (optional, e.g. Strømligning / Nord Pool / EDS)",
+          "power_limit_w": "Power limit (W)",
+          "hysteresis_w": "Safety hysteresis (W)",
+          "shed_delay_s": "Shedding delay (seconds)",
+          "restore_delay_s": "Restoration delay (seconds)",
+          "peak_start": "Peak window start (HH:MM)",
+          "peak_end": "Peak window end (HH:MM)",
+          "price_limit": "High-price threshold (kr/kWh, 0 = disabled)",
+          "pause_on_peak": "Pause flexible loads during peak tariff",
+          "flexible_loads": "Flexible loads (priority order)"
+        }
+      }
+    },
+    "error": {
+      "hysteresis_too_high": "Hysteresis must be lower than the power limit.",
+      "invalid_time": "Invalid time — use HH:MM format (e.g. 17:00)."
+    },
+    "abort": {
+      "already_configured": "Smart Peak-Load & Tariff Guard is already configured.",
+      "single_instance_allowed": "Only a single instance of Smart Peak-Load & Tariff Guard is allowed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Smart Peak-Load & Tariff Guard Options",
+        "description": "Adjust limits, peak window, hysteresis, and flexible loads.",
+        "data": {
+          "power_sensor": "Total house power sensor (W or kW)",
+          "price_sensor": "Electricity price sensor (optional)",
+          "power_limit_w": "Power limit (W)",
+          "hysteresis_w": "Safety hysteresis (W)",
+          "shed_delay_s": "Shedding delay (seconds)",
+          "restore_delay_s": "Restoration delay (seconds)",
+          "peak_start": "Peak window start (HH:MM)",
+          "peak_end": "Peak window end (HH:MM)",
+          "price_limit": "High-price threshold (kr/kWh, 0 = disabled)",
+          "pause_on_peak": "Pause flexible loads during peak tariff",
+          "flexible_loads": "Flexible loads (priority order)"
+        }
+      }
+    },
+    "error": {
+      "hysteresis_too_high": "Hysteresis must be lower than the power limit.",
+      "invalid_time": "Invalid time — use HH:MM format (e.g. 17:00)."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "spidslast_aktiv": {
+        "name": "Peak load active"
+      },
+      "kogespids_aktiv": {
+        "name": "Peak tariff active"
+      },
+      "belastning_pauset": {
+        "name": "Load paused"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "peak_tariff": "Peak tariff",
+          "overload_shedding": "Overload shedding",
+          "manual_override": "Manual override"
+        }
+      },
+      "effekt_udnyttelse": {
+        "name": "Power utilization"
+      },
+      "billigste_vindue_2t": {
+        "name": "Cheapest window (2h)"
+      },
+      "planlagte_jobs": {
+        "name": "Scheduled jobs"
+      }
+    },
+    "switch": {
+      "auto_styring": {
+        "name": "Auto control"
+      },
+      "midlertidig_tilsidesaettelse": {
+        "name": "Temporary override"
+      }
+    },
+    "number": {
+      "effektgraense": {
+        "name": "Power limit"
+      },
+      "prisgraense": {
+        "name": "Price limit"
+      }
+    }
+  }
+}

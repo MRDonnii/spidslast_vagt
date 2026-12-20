@@ -1,0 +1,66 @@
+schedule_cheapest:
+  name: Planlæg i billigste vindue
+  description: >-
+    Planlægger en belastning (fx vaskemaskine, opvasker, poolpumpe eller elbil-lader)
+    til at køre automatisk i det billigste sammenhængende elpris-vindue inden for deadlinen.
+  fields:
+    entity_id:
+      name: Entitet
+      description: Den switch- eller climate-entitet der skal startes i det billigste vindue.
+      required: true
+      example: switch.vaskemaskine
+      selector:
+        entity:
+          domain:
+            - switch
+            - climate
+    duration_hours:
+      name: Varighed (timer)
+      description: Hvor mange sammenhængende timer belastningen skal køre.
+      required: true
+      example: 2
+      selector:
+        number:
+          min: 0.25
+          max: 24
+          step: 0.25
+          unit_of_measurement: h
+    deadline_hours:
+      name: Deadline (timer)
+      description: Senest inden for hvor mange timer fra nu kørslen skal være færdig.
+      required: false
+      default: 24
+      example: 12
+      selector:
+        number:
+          min: 0.25
+          max: 48
+          step: 0.5
+          unit_of_measurement: h
+
+cancel_job:
+  name: Annullér planlagt job
+  description: Annullerer et eller flere planlagte billigste-vindue-jobs.
+  fields:
+    job_id:
+      name: Job-ID
+      description: Specifikt job-ID der skal annulleres (udelad for at matche på entitet eller alle).
+      required: false
+      example: a1b2c3d4
+      selector:
+        text:
+    entity_id:
+      name: Entitet
+      description: Annullér alle aktive jobs for denne entitet.
+      required: false
+      example: switch.vaskemaskine
+      selector:
+        entity:
+          domain:
+            - switch
+            - climate
+
+restore_all:
+  name: Genetablér alle pausede belastninger
+  description: >-
+    Genetablerer øjeblikkeligt alle fleksible belastninger, som integrationen selv har pauset.
