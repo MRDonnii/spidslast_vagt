@@ -1,8 +1,33 @@
-![Smart Spidslast- & Tarifvagt](assets/banner.svg)
+![Smart Spidslast- & Tarifvagt logo](assets/logo.png)
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://hacs.xyz/)
+[![CI](https://img.shields.io/github/actions/workflow/status/MRDonnii/spidslast_vagt/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/MRDonnii/spidslast_vagt/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/MRDonnii/spidslast_vagt?include_prereleases&style=for-the-badge)](https://github.com/MRDonnii/spidslast_vagt/releases)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Integration-18BCF2.svg?style=for-the-badge&logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 
 # Smart Spidslast- & Tarifvagt
 
-En komplet, dansk Home Assistant HACS-integration, der beskytter din hovedsikring mod overbelastning, undgår dyre kogespids-tariffer og automatisk planlægger dine strømkrævende apparater i de billigste timer.
+**Smart Spidslast- & Tarifvagt** er en komplet, dansk Home Assistant-integration (HACS), der beskytter din hovedsikring mod overbelastning, holder strømkrævende apparater ude af de dyre kogespids-tariffer og automatisk finder de billigste timer.
+
+---
+
+## Hvad gør den & hvad bruges den til?
+
+Når elbil, varmepumpe, tørretumbler, induktionskomfur og opvaskemaskine kører samtidig i tidsrummet 17–21, rammer både elregningen (kogespids-tarif) og hovedsikringen loftet.
+
+- **Beskytter hovedsikringen automatisk:** Overvåger husets samlede forbrug og pauser fleksible belastninger i din valgte prioriteringsrækkefølge — med tidsforsinkelse og hysterese, så kortvarige spidser ignoreres.
+- **Slut med dyr kogespids:** Blokerer eller udskyder udvalgte apparater automatisk i de dyreste tarif-timer og gendanner dem sikkert bagefter (inkl. tidligere `hvac_mode` på varmepumper).
+- **Billigste sammenhængende vindue:** Finder automatisk dagens billigste timer til vask, opvask, varmt brugsvand eller opladning.
+- **Hvem er den til?** Husstande med elbil, varmepumpe eller timeafregnet el, der vil spare penge og undgå sprungne sikringer.
+
+## Tilhørende dashboard-kort
+
+Integrationen har sit eget skræddersyede Lovelace-kort i kortpakken **[MRDonnii/ha-smart-home-cards](https://github.com/MRDonnii/ha-smart-home-cards)** (installeres nemt via HACS):
+
+- **Dedikeret kort:** `custom:ha-spidslast-vagt-card` — viser live-status, nøgletal og hurtige betjeningsknapper i et gennemført, mobilvenligt design.
+- **Samlet hus-overblik (`custom:ha-hus-helbred-card`):** Indgår også som en del af det samlede sundheds- og driftsoverblik i `ha-smart-home-cards`, så du kan se husets tilstand på ét kort.
+
+---
 
 ## Funktioner
 
